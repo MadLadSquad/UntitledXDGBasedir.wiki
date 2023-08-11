@@ -15,7 +15,7 @@ By default it is compiled as shared. You can define the `BUILD_VARIANT_STATIC` v
 
 ## Configuration
 ### Exporting functions from DLLs
-To export symbols, define the `UVK_LOG_EXPORT_FROM_LIBRARY` macro.
+To export symbols, define the `UVK_LOG_EXPORT_FROM_LIBRARY` macro. When compiling into a library, also define `UVK_LIB_COMPILE` so that other binaries that don't have it installed import the symbols correctly.
 
 It will be set by default if using CMake.
 
