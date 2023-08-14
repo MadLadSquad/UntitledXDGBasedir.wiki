@@ -11,9 +11,12 @@ This library is just source code. Simply add to your project and compile them st
 
 Alternatively, you can use the provided `CMakeLists.txt` file and compile it as a shared or static library.
 
-By default it is compiled as shared. You can define the `BUILD_VARIANT_STATIC` variable to make it static.
+By default, it is compiled as shared. You can define the `BUILD_VARIANT_STATIC` variable to make it static.
 
 ## Configuration
+### Custom string implementation
+You can replace `std::string` with your own custom C++ string implementation by defining the `UXDG_CUSTOM_STRING` macro to be equal to the string's type. Then, you can define `UXDG_CUSTOM_STRING_INCLUDE` to be a string pointing to the header to include the string from.
+
 ### Exporting functions from DLLs
 To export symbols, define the `UVK_LOG_EXPORT_FROM_LIBRARY` macro. When compiling into a library, also define `UVK_LIB_COMPILE` so that other binaries that don't have it installed import the symbols correctly.
 
