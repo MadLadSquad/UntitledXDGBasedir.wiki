@@ -35,7 +35,8 @@ namespace UXDG
     std::string getXDGUserDir(const char* dir, UXDG_XDG_USER_DIR_STANDARD_TYPE type = XDG_USER_DIR_STANDARD_TYPE_CUSTOM) noexcept;
 }
 ```
-In source code, all functions are annotated with their respective extracts from the [XDG Basedir specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html).
+In source code, all functions are annotated with their respective extracts from the 
+[XDG Basedir specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html).
 
 ## `XDG_DATA_HOME`
 >XDG Basedir spec: `$XDG_DATA_HOME` defines the base directory relative to which user-specific data files should be stored. If `$XDG_DATA_HOME` is either not set or empty, a default equal to `$HOME/.local/share` should be 
@@ -83,18 +84,23 @@ Returns the absolute path to the home directory of the user running the applicat
 >The order of base directories denotes their importance; the first directory listed is the most important.
 
 ## `getEnv`
-Given 2 string arguments, the name of an environment variable and a default string, returns the value of the environment variable or the default string if the variable does not exist.
+Given 2 string arguments, the name of an environment variable and a default string, returns the value of the 
+environment variable or the default string if the variable does not exist.
 
 ## `splitEnv`
-Given a string argument, splits the string and returns an array of strings, split from the original string. The string is formatted in environment variable list format like this: `a:b:c:d:e:f`
+Given a string argument, splits the string and returns an array of strings, split from the original string. 
+The string is formatted in environment variable list format like this: `a:b:c:d:e:f`.
 
 ## `setStickyBit`
-Given a path to a file or directory, sets the sticky bit of it. This is useful for files or directories in `XDG_RUNTIME_DIR` that you don't want to be automatically cleaned up.
+Given a path to a file or directory, sets the sticky bit of it. This is useful for files or directories in 
+`XDG_RUNTIME_DIR` that you don't want to be automatically cleaned up.
 
 >XDG Basedir spec: ...Files in this directory MAY be subjected to periodic clean-up. To ensure that your files are not removed, they should have their access time timestamp modified at least once every 6 hours of monotonic time or the 'sticky' bit should be set on the file.
 
 ## XDG User directories
-While not documented anywhere, the so called "XDG User dirs" are used by most distributions. They are defined in the following file: `$XDG_CONFIG_HOME/user-dirs.dirs` and are used by many desktops and applications to provide convenient folders for picuters, videos, downloads, etc. Here is a normal `user-dirs.dirs` file:
+While not documented anywhere, the so called "XDG User dirs" are used by most distributions. They are defined in the 
+following file: `$XDG_CONFIG_HOME/user-dirs.dirs` and are used by many desktops and applications to provide convenient 
+folders for pictures, videos, downloads, etc. Here is a normal `user-dirs.dirs` file:
 ```
 XDG_DESKTOP_DIR="$HOME/Desktop"
 XDG_DOWNLOAD_DIR="$HOME/Downloads"
@@ -105,28 +111,42 @@ XDG_MUSIC_DIR="$HOME/Music"
 XDG_PICTURES_DIR="$HOME/Pictures"
 XDG_VIDEOS_DIR="$HOME/Videos"
 ```
-Fortunately, we have added functions for fetching these directories, and they correspond directly to their names. Please note that the file is read only once: once one of these functions is called. This should not be an issue in most cases, but may complicate things a bit for applications that want to both create and consume the directories.
+Fortunately, we have added functions for fetching these directories, and they correspond directly to their names. 
+Please note that the file is read only once: once one of these functions is called. 
+This should not be an issue in most cases, but may complicate things a bit for applications that want to both 
+create and consume the directories.
 
 ### Non-standard user directories
-While these directories above are "standard"(refers to general desktop environment usage, since they are not standardised in any way), other directory variables can also be added to the file.
+While these directories above are "standard"(refers to general desktop environment usage, since they 
+are not standardised in any way), other directory variables can also be added to the file.
 
-To fetch them, use the `getXDGUserDir` function. The first argument is the name of the variable, the second is an enum of type `UXDG_XDG_USER_DIR_STANDARD_TYPE` which defaults to `XDG_USER_DIR_STANDARD_TYPE_CUSTOM`. If not set to `XDG_USER_DIR_STANDARD_TYPE_CUSTOM` it will simply try to fetch standard types, except when the value is larger or equal to `XDG_USER_DIR_STANDARD_TYPE_SIZE`, in which case it will default to custom variable behaviour.
+To fetch them, use the `getXDGUserDir` function. The first argument is the name of the variable, 
+the second is an enum of type `UXDG_XDG_USER_DIR_STANDARD_TYPE` which defaults to `XDG_USER_DIR_STANDARD_TYPE_CUSTOM`. 
+If not set to `XDG_USER_DIR_STANDARD_TYPE_CUSTOM` it will simply try to fetch standard types, except when the value is 
+larger or equal to `XDG_USER_DIR_STANDARD_TYPE_SIZE`, in which case it will default to custom variable behaviour.
 
 # C API
-The C API is the same, except that all functions are prefixed with `UXDG_` to compensate for namespaces not existing. Additionally, instead of `std::string` or `std::vector<std::string>`, functions return `char*` and `char**` respectively. The return value of functions that return `char*` should be deallocated using `UXDG_FreeResult_Str`. For `char**`, `UXDG_FreeResult_Arr`.
+The C API is the same, except that all functions are prefixed with `UXDG_` to compensate for namespaces not existing. 
+Additionally, instead of `std::string` or `std::vector<std::string>`, functions return `char*` and `char**` respectively. 
+The return value of functions that return `char*` should be deallocated using `UXDG_FreeResult_Str`. 
+For `char**`, `UXDG_FreeResult_Arr`.
 
 All functions that return arrays also take a `size_t*` whose value will be set to the size of the array.
 
 ## Error handling
-Most functions don't report errors, as they have fallback defaults. The following ones do not have defaults and should be checked if they exist. 
+Most functions don't report errors, as they have fallback defaults. The following ones do not have defaults and should 
+be checked if they exist. 
 
 ### `XDG_RUNTIME_DIR`
-`XDG_RUNTIME_DIR` returns an empty string if the `XDG_RUNTIME_DIR` environment variable is not set. This is because the standard does not specify a default for it.
+`XDG_RUNTIME_DIR` returns an empty string if the `XDG_RUNTIME_DIR` environment variable is not set. This is because the 
+standard does not specify a default for it.
 
 ### `XDG_DATA_DIRS`, `XDG_CONFIG_DIRS`, `splitEnv`
 In the C++ API, the arrays may be empty if the given string or environment variable is empty.
 
-In the C API, the following functions return `char**`. This pointer may be equal to `nullptr` if the environment variables are empty. Check against it for maximum safety when using the C API.
+In the C API, the following functions return `char**`. This pointer may be equal to `nullptr` if the environment 
+variables are empty. Check against it for maximum safety when using the C API.
 
 ### String functions
-If a function returns a string, the string may be empty if the environment variable is empty. In the C API, this is represented by a `nullptr`.
+If a function returns a string, the string may be empty if the environment variable is empty. In the C API, this is 
+represented by a `nullptr`.
