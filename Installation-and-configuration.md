@@ -21,10 +21,10 @@ macro to be equal to the string's type. Then, you can define `UXDG_CUSTOM_STRING
 the header to include the string from.
 
 ### Exporting functions from DLLs
-To export symbols, define the `UVK_LOG_EXPORT_FROM_LIBRARY` macro. When compiling into a library, also define 
-`UVK_LIB_COMPILE` so that other binaries that don't have it installed import the symbols correctly.
+If you want to export the symbols of the library out of a DLL, simply define the `MLS_EXPORT_LIBRARY` macro. 
+Then when building the library, make sure the macro `MLS_LIB_COMPILE` is enabled.
 
-It will be set by default if using CMake.
+Users of CMake will have that enabled by default.
 
 ### Create missing directories if found
 If the `UXDG_CREATE_DIRS` macro is defined, when handling a directory, it will be checked if it exists. 
