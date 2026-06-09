@@ -98,8 +98,8 @@ Given a path to a file or directory, sets the sticky bit of it. This is useful f
 >XDG Basedir spec: ...Files in this directory MAY be subjected to periodic clean-up. To ensure that your files are not removed, they should have their access time timestamp modified at least once every 6 hours of monotonic time or the 'sticky' bit should be set on the file.
 
 ## XDG User directories
-While not documented anywhere, the so called "XDG User dirs" are used by most distributions. They are defined in the 
-following file: `$XDG_CONFIG_HOME/user-dirs.dirs` and are used by many desktops and applications to provide convenient 
+While not documented anywhere, the so-called "XDG User dirs" are used by most distributions. They are defined in the
+following file: `$XDG_CONFIG_HOME/user-dirs.dirs`, and are used by many desktops and applications to provide convenient
 folders for pictures, videos, downloads, etc. Here is a normal `user-dirs.dirs` file:
 ```
 XDG_DESKTOP_DIR="$HOME/Desktop"
@@ -111,31 +111,31 @@ XDG_MUSIC_DIR="$HOME/Music"
 XDG_PICTURES_DIR="$HOME/Pictures"
 XDG_VIDEOS_DIR="$HOME/Videos"
 ```
-Fortunately, we have added functions for fetching these directories, and they correspond directly to their names. 
-Please note that the file is read only once: once one of these functions is called. 
-This should not be an issue in most cases, but may complicate things a bit for applications that want to both 
+Fortunately, we have added functions for fetching these directories, and they correspond directly to their names.
+Please note that the file is read only once: when one of these functions is called.
+This should not be an issue in most cases, but may complicate things a bit for applications that want to both
 create and consume the directories.
 
 ### Non-standard user directories
-While these directories above are "standard"(refers to general desktop environment usage, since they 
+While the directories above are "standard" (referring to general desktop environment usage, since they
 are not standardised in any way), other directory variables can also be added to the file.
 
-To fetch them, use the `getXDGUserDir` function. The first argument is the name of the variable, 
-the second is an enum of type `UXDG_XDG_USER_DIR_STANDARD_TYPE` which defaults to `XDG_USER_DIR_STANDARD_TYPE_CUSTOM`. 
-If not set to `XDG_USER_DIR_STANDARD_TYPE_CUSTOM` it will simply try to fetch standard types, except when the value is 
-larger or equal to `XDG_USER_DIR_STANDARD_TYPE_SIZE`, in which case it will default to custom variable behaviour.
+To fetch them, use the `getXDGUserDir` function. The first argument is the name of the variable;
+the second is an enum of type `UXDG_XDG_USER_DIR_STANDARD_TYPE` which defaults to `XDG_USER_DIR_STANDARD_TYPE_CUSTOM`.
+If not set to `XDG_USER_DIR_STANDARD_TYPE_CUSTOM`, it will simply try to fetch standard types, except when the value is
+larger than or equal to `XDG_USER_DIR_STANDARD_TYPE_SIZE`, in which case it will default to custom variable behaviour.
 
 # C API
-The C API is the same, except that all functions are prefixed with `UXDG_` to compensate for namespaces not existing. 
-Additionally, instead of `std::string` or `std::vector<std::string>`, functions return `char*` and `char**` respectively. 
-The return value of functions that return `char*` should be deallocated using `UXDG_FreeResult_Str`. 
+The C API is the same, except that all functions are prefixed with `UXDG_` to compensate for namespaces not existing.
+Additionally, instead of `std::string` or `std::vector<std::string>`, functions return `char*` and `char**` respectively.
+The return value of functions that return `char*` should be deallocated using `UXDG_FreeResult_Str`.
 For `char**`, `UXDG_FreeResult_Arr`.
 
 All functions that return arrays also take a `size_t*` whose value will be set to the size of the array.
 
 ## Error handling
-Most functions don't report errors, as they have fallback defaults. The following ones do not have defaults and should 
-be checked if they exist. 
+Most functions don't report errors, as they have fallback defaults. The following ones do not have defaults and should
+be checked to see if they exist.
 
 ### `XDG_RUNTIME_DIR`
 `XDG_RUNTIME_DIR` returns an empty string if the `XDG_RUNTIME_DIR` environment variable is not set. This is because the 
