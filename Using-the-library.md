@@ -39,21 +39,21 @@ In source code, all functions are annotated with their respective extracts from 
 [XDG Basedir specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html).
 
 ## `XDG_DATA_HOME`
->XDG Basedir spec: `$XDG_DATA_HOME` defines the base directory relative to which user-specific data files should be stored. If `$XDG_DATA_HOME` is either not set or empty, a default equal to `$HOME/.local/share` should be 
+> XDG Basedir spec: `$XDG_DATA_HOME` defines the base directory relative to which user-specific data files should be stored. If `$XDG_DATA_HOME` is either not set or empty, a default equal to `$HOME/.local/share` should be used.
 
 ## `XDG_CONFIG_HOME`
 > XDG Basedir spec: `$XDG_CONFIG_HOME` defines the base directory relative to which user-specific configuration files should be stored. If `$XDG_CONFIG_HOME` is either not set or empty, a default equal to `$HOME/.config` should be used.
 
 ## `XDG_STATE_HOME`
->XDG Basedir spec: The `$XDG_STATE_HOME` contains state data that should persist between (application) restarts, but that is not important or portable enough to the user that it should be stored in `$XDG_DATA_HOME`. It may contain:
+> XDG Basedir spec: The `$XDG_STATE_HOME` contains state data that should persist between (application) restarts, but that is not important or portable enough to the user that it should be stored in `$XDG_DATA_HOME`. It may contain:
 - actions history (logs, history, recently used files, ...)
 - current state of the application that can be reused on a restart (view, layout, open files, undo history, ...)
 
 ## `XDG_CACHE_HOME`
->XDG Basedir spec: `$XDG_CACHE_HOME defines` the base directory relative to which user-specific non-essential data files should be stored. If `$XDG_CACHE_HOME` is either not set or empty, a default equal to `$HOME/.cache` should be used.
+> XDG Basedir spec: `$XDG_CACHE_HOME` defines the base directory relative to which user-specific non-essential data files should be stored. If `$XDG_CACHE_HOME` is either not set or empty, a default equal to `$HOME/.cache` should be used.
 
 ## `XDG_RUNTIME_DIR`
->XDG Basedir spec: `$XDG_RUNTIME_DIR` defines the base directory relative to which user-specific non-essential runtime files and other file objects (such as sockets, named pipes, ...) should be stored. The directory MUST be owned by the user, and he MUST be the only one having read and write access to it. Its Unix access mode MUST be `0700`. 
+> XDG Basedir spec: `$XDG_RUNTIME_DIR` defines the base directory relative to which user-specific non-essential runtime files and other file objects (such as sockets, named pipes, ...) should be stored. The directory MUST be owned by the user, and he MUST be the only one having read and write access to it. Its Unix access mode MUST be `0700`. 
 >
 > The lifetime of the directory MUST be bound to the user being logged in. It MUST be created when the user first logs in and if the user fully logs out the directory MUST be removed. If the user logs in more than once he should get pointed to the same directory, and it is mandatory that the directory continues to exist from his first login to his last logout on the system, and not removed in between. Files in the directory MUST not survive reboot or a full logout/login cycle. 
 >
@@ -65,23 +65,23 @@ In source code, all functions are annotated with their respective extracts from 
 Returns the absolute path to the home directory of the user running the application.
 
 ## `XDG_BIN_PATH_HOME`
->XDG Basedir spec: User-specific executable files may be stored in `$HOME/.local/bin`. Distributions should ensure this directory shows up in the UNIX `$PATH` environment variable, at an appropriate place.
+> XDG Basedir spec: User-specific executable files may be stored in `$HOME/.local/bin`. Distributions should ensure this directory shows up in the UNIX `$PATH` environment variable, at an appropriate place.
 >
->Since `$HOME` might be shared between systems of different architectures, installing compiled binaries to `$HOME/.local/bin` could cause problems when used on systems of differing architectures. This is often not a problem, but the fact that `$HOME` becomes partially architecture-specific if compiled binaries are placed in it should be kept in mind.
+> Since `$HOME` might be shared between systems of different architectures, installing compiled binaries to `$HOME/.local/bin` could cause problems when used on systems of differing architectures. This is often not a problem, but the fact that `$HOME` becomes partially architecture-specific if compiled binaries are placed in it should be kept in mind.
 
 ## `XDG_DATA_DIRS`
->XDG Basedir spec: `$XDG_DATA_DIRS` defines the preference-ordered set of base directories to search for data files in addition to the `$XDG_DATA_HOME` base directory. The directories in `$XDG_DATA_DIRS` should be separated with a colon ':'.
+> XDG Basedir spec: `$XDG_DATA_DIRS` defines the preference-ordered set of base directories to search for data files in addition to the `$XDG_DATA_HOME` base directory. The directories in `$XDG_DATA_DIRS` should be separated with a colon ':'.
 >
->If `$XDG_DATA_DIRS` is either not set or empty, a value equal to `/usr/local/share/:/usr/share/` should be used.
+> If `$XDG_DATA_DIRS` is either not set or empty, a value equal to `/usr/local/share/:/usr/share/` should be used.
 >
->The order of base directories denotes their importance; the first directory listed is the most important.
+> The order of base directories denotes their importance; the first directory listed is the most important.
 
 ## `XDG_CONFIG_DIRS`
->XDG Basedir spec: `$XDG_CONFIG_DIRS` defines the preference-ordered set of base directories to search for configuration files in addition to the `$XDG_CONFIG_HOME` base directory. The directories in `$XDG_CONFIG_DIRS` should be separated with a colon ':'.
+> XDG Basedir spec: `$XDG_CONFIG_DIRS` defines the preference-ordered set of base directories to search for configuration files in addition to the `$XDG_CONFIG_HOME` base directory. The directories in `$XDG_CONFIG_DIRS` should be separated with a colon ':'.
 >
->If `$XDG_CONFIG_DIRS` is either not set or empty, a value equal to `/etc/xdg` should be used.
+> If `$XDG_CONFIG_DIRS` is either not set or empty, a value equal to `/etc/xdg` should be used.
 >
->The order of base directories denotes their importance; the first directory listed is the most important.
+> The order of base directories denotes their importance; the first directory listed is the most important.
 
 ## `getEnv`
 Given 2 string arguments, the name of an environment variable and a default string, returns the value of the 
@@ -95,7 +95,7 @@ The string is formatted in environment variable list format like this: `a:b:c:d:
 Given a path to a file or directory, sets the sticky bit of it. This is useful for files or directories in 
 `XDG_RUNTIME_DIR` that you don't want to be automatically cleaned up.
 
->XDG Basedir spec: ...Files in this directory MAY be subjected to periodic clean-up. To ensure that your files are not removed, they should have their access time timestamp modified at least once every 6 hours of monotonic time or the 'sticky' bit should be set on the file.
+> XDG Basedir spec: ...Files in this directory MAY be subjected to periodic clean-up. To ensure that your files are not removed, they should have their access time timestamp modified at least once every 6 hours of monotonic time or the 'sticky' bit should be set on the file.
 
 ## XDG User directories
 While not documented anywhere, the so-called "XDG User dirs" are used by most distributions. They are defined in the
@@ -118,12 +118,12 @@ create and consume the directories.
 
 ### Non-standard user directories
 While the directories above are "standard" (referring to general desktop environment usage, since they
-are not standardised in any way), other directory variables can also be added to the file.
+are not standardized in any way), other directory variables can also be added to the file.
 
 To fetch them, use the `getXDGUserDir` function. The first argument is the name of the variable;
 the second is an enum of type `UXDG_XDG_USER_DIR_STANDARD_TYPE` which defaults to `XDG_USER_DIR_STANDARD_TYPE_CUSTOM`.
 If not set to `XDG_USER_DIR_STANDARD_TYPE_CUSTOM`, it will simply try to fetch standard types, except when the value is
-larger than or equal to `XDG_USER_DIR_STANDARD_TYPE_SIZE`, in which case it will default to custom variable behaviour.
+larger than or equal to `XDG_USER_DIR_STANDARD_TYPE_SIZE`, in which case it will default to custom variable behavior.
 
 # C API
 The C API is the same, except that all functions are prefixed with `UXDG_` to compensate for namespaces not existing.
