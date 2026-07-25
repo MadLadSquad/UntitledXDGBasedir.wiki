@@ -5,34 +5,37 @@ The C++ API is part of the `UXDGBaseDir.hpp` header. It looks like this:
 ```cpp
 namespace UXDG
 {
-    std::string XDG_DATA_HOME() noexcept;
-    std::string XDG_CONFIG_HOME() noexcept;
-    std::string XDG_STATE_HOME() noexcept;
-    std::string XDG_CACHE_HOME() noexcept;
-    std::string XDG_BIN_PATH_HOME() noexcept;
+    MLS_PUBLIC_API uxdgstring XDG_DATA_HOME() noexcept;
+    MLS_PUBLIC_API uxdgstring XDG_CONFIG_HOME() noexcept;
+    MLS_PUBLIC_API uxdgstring XDG_STATE_HOME() noexcept;
+    MLS_PUBLIC_API uxdgstring XDG_CACHE_HOME() noexcept;
+    MLS_PUBLIC_API uxdgstring XDG_RUNTIME_DIR() noexcept;
 
-    UVK_PUBLIC_API std::string XDG_RUNTIME_DIR() noexcept;
+    MLS_PUBLIC_API uxdgstring HOME() noexcept;
+    MLS_PUBLIC_API uxdgstring XDG_BIN_PATH_HOME() noexcept;
 
-    UVK_PUBLIC_API std::string HOME() noexcept;
+    MLS_PUBLIC_API std::vector<uxdgstring> XDG_DATA_DIRS() noexcept;
+    MLS_PUBLIC_API std::vector<uxdgstring> XDG_CONFIG_DIRS() noexcept;
 
-    std::vector<std::string> XDG_DATA_DIRS() noexcept;
-    std::vector<std::string> XDG_CONFIG_DIRS() noexcept;
+    MLS_PUBLIC_API uxdgstring getEnv(const char* name, const char* val) noexcept;
+    MLS_PUBLIC_API std::vector<uxdgstring> splitEnv(const uxdgstring& str) noexcept;
 
-    std::string getEnv(const char* name, const char* val) noexcept;
-    std::vector<std::string> splitEnv(const std::string& str) noexcept;
+    MLS_PUBLIC_API void setStickyBit(const uxdgstring& location) noexcept;
 
-    void setStickyBit(const std::string& location) noexcept;
+    MLS_PUBLIC_API uxdgstring XDG_DESKTOP_DIR() noexcept;
+    MLS_PUBLIC_API uxdgstring XDG_DOWNLOAD_DIR() noexcept;
+    MLS_PUBLIC_API uxdgstring XDG_TEMPLATES_DIR() noexcept;
+    MLS_PUBLIC_API uxdgstring XDG_PUBLICSHARE_DIR() noexcept;
+    MLS_PUBLIC_API uxdgstring XDG_DOCUMENTS_DIR() noexcept;
+    MLS_PUBLIC_API uxdgstring XDG_MUSIC_DIR() noexcept;
+    MLS_PUBLIC_API uxdgstring XDG_PICTURES_DIR() noexcept;
+    MLS_PUBLIC_API uxdgstring XDG_VIDEOS_DIR() noexcept;
 
-    std::string XDG_DESKTOP_DIR() noexcept;
-    std::string XDG_DOWNLOAD_DIR() noexcept;
-    std::string XDG_TEMPLATES_DIR() noexcept;
-    std::string XDG_PUBLICSHARE_DIR() noexcept;
-    std::string XDG_DOCUMENTS_DIR() noexcept;
-    std::string XDG_MUSIC_DIR() noexcept;
-    std::string XDG_PICTURES_DIR() noexcept;
-    std::string XDG_VIDEOS_DIR() noexcept;
+    MLS_PUBLIC_API uxdgstring getXDGUserDir(const char* dir, UXDG_XDG_USER_DIR_STANDARD_TYPE type = XDG_USER_DIR_STANDARD_TYPE_CUSTOM) noexcept;
 
-    std::string getXDGUserDir(const char* dir, UXDG_XDG_USER_DIR_STANDARD_TYPE type = XDG_USER_DIR_STANDARD_TYPE_CUSTOM) noexcept;
+    MLS_PUBLIC_API uxdgstring legacyUserIconsDir() noexcept;
+    MLS_PUBLIC_API uxdgstring legacyUserThemesDir() noexcept;
+    MLS_PUBLIC_API uxdgstring legacyUserFontsDir() noexcept;
 }
 ```
 In source code, all functions are annotated with their respective extracts from the 
@@ -61,8 +64,10 @@ In source code, all functions are annotated with their respective extracts from 
 >
 > If `$XDG_RUNTIME_DIR` is not set applications should fall back to a replacement directory with similar capabilities and print a warning message. Applications should use this directory for communication and synchronization purposes and should not place larger files in it, since it might reside in runtime memory and cannot necessarily be swapped out to disk.
 
+This directory is never created by the library, even when `UXDG_CREATE_DIRS` is set, since the specification delegates its creation to the login manager. The value is verified to be an absolute path to a directory owned by the current user whose access mode is exactly `0700` (on Windows, only the existence check applies). If `$XDG_RUNTIME_DIR` is unset, missing, or fails this validation, an empty string (or `nullptr` in C) is returned.
+
 ## `HOME`
-Returns the absolute path to the home directory of the user running the application.
+Returns the absolute path to the home directory of the user running the application. If the `$HOME` environment variable is unset or empty, on Unix systems it falls back to querying the user entry in the system password database. If that also fails or is unavailable, an empty string (or `nullptr` in C) is returned.
 
 ## `XDG_BIN_PATH_HOME`
 > XDG Basedir spec: User-specific executable files may be stored in `$HOME/.local/bin`. Distributions should ensure this directory shows up in the UNIX `$PATH` environment variable, at an appropriate place.
@@ -125,6 +130,11 @@ the second is an enum of type `UXDG_XDG_USER_DIR_STANDARD_TYPE` which defaults t
 If not set to `XDG_USER_DIR_STANDARD_TYPE_CUSTOM`, it will simply try to fetch standard types, except when the value is
 larger than or equal to `XDG_USER_DIR_STANDARD_TYPE_SIZE`, in which case it will default to custom variable behavior.
 
+## Legacy User Directories
+- `legacyUserIconsDir()` (C: `UXDG_legacyUserIconsDir()`): Returns the legacy icons directory for the current user (`$HOME/.icons`).
+- `legacyUserThemesDir()` (C: `UXDG_legacyUserThemesDir()`): Returns the legacy theme directory for the current user (`$HOME/.themes`).
+- `legacyUserFontsDir()` (C: `UXDG_legacyUserFontsDir()`): Returns the legacy fonts directory for the current user (`$HOME/.fonts`).
+
 # C API
 The C API is the same, except that all functions are prefixed with `UXDG_` to compensate for namespaces not existing.
 Additionally, instead of `std::string` or `std::vector<std::string>`, functions return `char*` and `char**` respectively.
@@ -138,14 +148,16 @@ Most functions don't report errors, as they have fallback defaults. The followin
 be checked to see if they exist.
 
 ### `XDG_RUNTIME_DIR`
-`XDG_RUNTIME_DIR` returns an empty string if the `XDG_RUNTIME_DIR` environment variable is not set. This is because the 
-standard does not specify a default for it.
+`XDG_RUNTIME_DIR` returns an empty string (or `nullptr` in C) if the `XDG_RUNTIME_DIR` environment variable is unset, missing, or fails ownership and permission checks (must be an absolute path to a directory owned by the current user with access mode `0700`).
+
+### `HOME`
+`HOME()` returns an empty string (or `nullptr` in C) if neither the `$HOME` environment variable nor the user password database entry is available.
 
 ### `XDG_DATA_DIRS`, `XDG_CONFIG_DIRS`, `splitEnv`
 In the C++ API, the arrays may be empty if the given string or environment variable is empty.
 
 In the C API, the following functions return `char**`. This pointer may be equal to `nullptr` if the environment 
-variables are empty. Check against it for maximum safety when using the C API.
+variables are empty. Check against it for maximum safety when using the C API. `UXDG_splitEnv` returns `nullptr` and sets `*size = 0` if `str` is `nullptr`.
 
 ### String functions
 If a function returns a string, the string may be empty if the environment variable is empty. In the C API, this is 

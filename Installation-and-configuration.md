@@ -4,7 +4,7 @@ expected on other operating systems.
 
 Requirements:
 
-1. C++ compiler with support for C++17 or later
+1. C++ compiler with support for C++20 or later
 1. libc++ that supports `std::filesystem`
 
 ## Installing
@@ -28,8 +28,8 @@ Users of CMake will have that enabled by default.
 
 ### Create missing directories if found
 If the `UXDG_CREATE_DIRS` macro is defined, when handling a directory, the library will check whether it exists.
-If it does not, it will be created with its appropriate permissions (adds `0700`, except when the directory is
-`XDG_RUNTIME_DIR`, where the permissions will be set to `0700` as defined by the specification).
+If it does not, it will be created with its appropriate permissions (adds `0700`). Note that `XDG_RUNTIME_DIR` is
+never created, even with `UXDG_CREATE_DIRS`, as creating it is the job of the login manager.
 
 If using CMake, the `CREATE_DIRS` option can define the macro for you.
 
